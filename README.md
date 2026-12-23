@@ -1,4 +1,4 @@
-# sbpipe
+# mini_project_ldd — sbpipe
 
 Character device FIFO cho bài cuối kỳ ELT3297. Module phát triển từ Lab4/Ex2, theo mẫu đăng ký hai minor trong Lecture9/step12.c. Mỗi node có FIFO, mutex, bộ đếm file mở để ghi và hai wait queue riêng.
 
