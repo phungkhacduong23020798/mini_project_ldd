@@ -1,8 +1,11 @@
-[  228.174443] sbpipe: registered 2 devices on major 240
-[  229.268205] sbpipe: unloaded
-[  229.419827] sbpipe: registered 2 devices on major 240
-[  230.173280] sbpipe: unloaded
-[  230.307832] sbpipe: registered 2 devices on major 240
-[  291.667291] sbpipe: unloaded
-[  291.820920] sbpipe: registered 2 devices on major 240
-[  292.413932] sbpipe: unloaded
+[  136.715732] sbpipe: loading out-of-tree module taints kernel.
+[  136.717791] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
+[  136.773699] sbpipe: registered 2 devices on major 240
+[  137.881824] sbpipe: unloaded
+[  138.070377] sbpipe: registered 2 devices on major 240
+[  139.031527] sbpipe: unloaded
+[  139.199031] sbpipe: registered 2 devices on major 240
+[  200.615728] sbpipe: unloaded
+[  200.788835] sbpipe: registered 2 devices on major 240
+[  201.032671] sbpipe: read guard: mutex acquisition missing after wake
+[  201.404510] sbpipe: unloaded

@@ -1,8 +1,3 @@
-x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-Copyright (C) 2023 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
 make -C "/lib/modules/7.0.0-44-generic/build" M="/home/phungkhacduong/driver_program/finalterm" modules
 make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
 make[2]: Entering directory '/home/phungkhacduong/driver_program/finalterm'
@@ -23,12 +18,9 @@ make[2]: Entering directory '/home/phungkhacduong/driver_program/finalterm/tests
   CC [M]  sbpipe.o
   MODPOST Module.symvers
   CC [M]  sbpipe.mod.o
-  CC [M]  .module-common.o
   LD [M]  sbpipe.ko
   BTF [M] sbpipe.ko
 Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
 make[2]: Leaving directory '/home/phungkhacduong/driver_program/finalterm/tests/control'
 make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
 cc -std=gnu11 -O2 -Wall -Wextra -Werror -pthread tests/functional.c -o tests/functional
-sbpipe.ko: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), BuildID[sha1]=c7cf44b0895a0b2d75b3f566e346c1425d00f3fe, with debug_info, not stripped
-7.0.0-44-generic SMP preempt mod_unload modversions 

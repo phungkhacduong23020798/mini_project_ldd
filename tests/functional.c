@@ -58,8 +58,8 @@ static void blocking_case(enum scenario what)
 			n = writing ? write(wr, data, 64) : read(rd, &byte, 1);
 			if (what == INTR_READ || what == INTR_WRITE)
 				CHECK(n == -1 && errno == EINTR);
-			else if (what == DATA && n == -1 && errno == EAGAIN) {
-				fputs("FAIL blocking reader returned EAGAIN after wake\n", stderr);
+			else if (what == DATA && n == -1 && errno == EIO) {
+				fputs("FAIL blocking reader returned EIO after wake\n", stderr);
 				_exit(1);
 			} else if (what == DATA)
 				CHECK(n == 1 && byte == 'x');

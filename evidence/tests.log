@@ -1,4 +1,4 @@
-Evidence: ./run-M7GO9Vnn
+Evidence: ./run-gShXq6Et
 Linux uetsys 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
 2
 PRETTY_NAME="Ubuntu 24.04 LTS"
@@ -26,12 +26,12 @@ PASS blocking case 4
 PASS blocking case 5
 PASS blocking case 6
 PASS drain before EOF
-writer 0: 91313 records verified
-writer 1: 89809 records verified
-writer 2: 88673 records verified
-writer 3: 90497 records verified
+writer 0: 282994 records verified
+writer 1: 278019 records verified
+writer 2: 283313 records verified
+writer 3: 282193 records verified
 PASS 4 writers + 4 readers, atomicity and exact delivery
-FAIL blocking reader returned EAGAIN after wake
+FAIL blocking reader returned EIO after wake
 FAIL line 89: waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0 (errno=0)
-PASS negative control detected by wake-read
+PASS T15: omitted read mutex detected in test and kernel log
 SUITE EXIT 0

@@ -23,7 +23,7 @@ sudo ./run-tests.sh
 
 Script tự nạp/gỡ module, từ chối chạy nếu module đã được nạp từ trước. Mã 0 nghĩa là các phép kiểm tra bản chuẩn đạt, bản đối chứng bị phát hiện bởi đúng test và kernel log trong lượt chạy không có dấu hiệu oops, BUG hay WARNING. Mỗi lần chạy sinh thư mục run-* mới. Trong đó tests.log là stdout/stderr của suite, control.log là lỗi mong đợi của bản đối chứng, dmesg-test.log là log trong cửa sổ test và dmesg-full.log là toàn bộ kernel log cuối lượt chạy.
 
-Nếu thao tác thủ công, dùng `sudo insmod ./sbpipe.ko capacity=128`, sau đó đóng mọi file đang mở trước khi `sudo rmmod sbpipe`. Mặc định capacity=4096. Driver từ chối giá trị dưới 64 để mọi yêu cầu ghi nguyên tử hợp lệ có thể hoàn tất. Bản đối chứng chỉ được tạo bởi target control.
+Nếu thao tác thủ công, dùng `sudo insmod ./sbpipe.ko capacity=128`, sau đó đóng mọi file đang mở trước khi `sudo rmmod sbpipe`. Mặc định capacity=4096. Driver từ chối giá trị dưới 64 để mọi yêu cầu ghi nguyên tử hợp lệ có thể hoàn tất. Bản đối chứng chỉ được tạo bởi target control. Sau khi reader thức dậy, biến thể bỏ qua mutex_lock_interruptible. Cờ held của lần gọi vẫn false; driver ghi thông báo vào dmesg và trả EIO trước khi đọc FIFO. T15 chỉ đạt khi ca wake-read thất bại đúng thông báo và kernel log xác nhận bỏ bước lấy mutex.
 
 ## Môi trường ghi nhận
 

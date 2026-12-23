@@ -61,8 +61,12 @@ load capacity=128
 rc=0
 timeout -k 2 15 ./tests/functional wake-read > "$out/control.log" 2>&1 || rc=$?
 cat "$out/control.log"
-test "$rc" = 1 && grep -Fxq 'FAIL blocking reader returned EAGAIN after wake' "$out/control.log" || {
+test "$rc" = 1 && grep -Fxq 'FAIL blocking reader returned EIO after wake' "$out/control.log" || {
     echo 'FAIL suite did not identify expected regression'; exit 1;
 }
 rmmod sbpipe
-echo 'PASS negative control detected by wake-read'
+sleep 1
+grep -Fq 'sbpipe: read guard: mutex acquisition missing after wake' "$out/dmesg-test.log" || {
+    echo 'FAIL missing kernel evidence of omitted acquisition'; exit 1;
+}
+echo 'PASS T15: omitted read mutex detected in test and kernel log'

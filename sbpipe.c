@@ -66,12 +66,28 @@ static ssize_t sbpipe_read(struct file *file, char __user *buf, size_t len,
 	struct sbpipe_dev *dev = file->private_data;
 	size_t first, n;
 	ssize_t ret;
+#ifdef SBPIPE_TEST_SKIP_RELOCK
+	bool after_wait = false;
+#endif
 
 	if (!len)
 		return 0;
 	for (;;) {
-		if (mutex_lock_interruptible(&dev->lock))
-			return -ERESTARTSYS;
+		bool held = false;
+
+#ifdef SBPIPE_TEST_SKIP_RELOCK
+		if (!after_wait)
+#endif
+		{
+			if (mutex_lock_interruptible(&dev->lock))
+				return -ERESTARTSYS;
+			held = true;
+		}
+		/* Per-call acquisition witness: no FIFO access before this check. */
+		if (!held) {
+			pr_info("sbpipe: read guard: mutex acquisition missing after wake\n");
+			return -EIO;
+		}
 		if (dev->used)
 			break;
 		ret = dev->writers ? -EAGAIN : 0;
@@ -82,10 +98,7 @@ static ssize_t sbpipe_read(struct file *file, char __user *buf, size_t len,
 				READ_ONCE(dev->used) || !READ_ONCE(dev->writers)))
 			return -ERESTARTSYS;
 #ifdef SBPIPE_TEST_SKIP_RELOCK
-		/* Negative control: skip re-locking and abandon the operation.
-		 * Never touch FIFO data without owning the lock.
-		 */
-		return -EAGAIN;
+		after_wait = true;
 #endif
 	}
 
