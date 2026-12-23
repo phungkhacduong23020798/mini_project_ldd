@@ -1,0 +1,37 @@
+Evidence: ./run-M7GO9Vnn
+Linux uetsys 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+2
+PRETTY_NAME="Ubuntu 24.04 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+rmmod: ERROR: Module sbpipe is in use
+PASS default capacity, nodes, module lifetime
+PASS FIFO wrap, isolation, short writes, atomic threshold, poll, ESPIPE, EAGAIN
+PASS EFAULT preserves queued bytes
+PASS blocking case 0
+PASS blocking case 1
+PASS blocking case 2
+PASS blocking case 3
+PASS blocking case 4
+PASS blocking case 5
+PASS blocking case 6
+PASS drain before EOF
+writer 0: 91313 records verified
+writer 1: 89809 records verified
+writer 2: 88673 records verified
+writer 3: 90497 records verified
+PASS 4 writers + 4 readers, atomicity and exact delivery
+FAIL blocking reader returned EAGAIN after wake
+FAIL line 89: waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0 (errno=0)
+PASS negative control detected by wake-read
+SUITE EXIT 0

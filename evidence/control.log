@@ -1,0 +1,2 @@
+FAIL blocking reader returned EAGAIN after wake
+FAIL line 89: waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0 (errno=0)
